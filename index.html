@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una Sonrisa — Luck Reveal</title>
+<meta name="description" content="El 10% de las ganancias de Luck Reveal se convierte en juguetes de Reyes para niños de escasos recursos.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Inter',sans-serif;background:#f5f5f7;color:#1d1d1f}
+*{transition:all .3s cubic-bezier(.4,0,.2,1)}
+.reveal{opacity:0;transform:translateY(20px)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.counter-number{letter-spacing:-0.04em}
+.progress-bar{transition:width 1.4s cubic-bezier(.22,1,.36,1)}
+.soft-divider{height:1px;background:linear-gradient(90deg,transparent,#d2d2d7,transparent)}
+</style>
+</head>
+<body class="min-h-screen flex flex-col">
+<header class="px-8 py-6 max-w-6xl mx-auto w-full flex justify-between items-center">
+<div class="flex items-center gap-3"><img src="logo-luck-reveal.webp" alt="Luck Reveal" class="w-10 h-10 rounded-xl"><span class="text-xl font-semibold tracking-tight">Luck Reveal</span></div>
+<div class="text-sm text-gray-500">Reporte público</div>
+</header>
+
+<section class="flex-1 flex items-center">
+<div class="max-w-4xl mx-auto px-8 text-center">
+<img src="chiros.webp" alt="Chiro, Lalito y Rocky" class="w-40 md:w-52 mx-auto mb-6 reveal">
+<div class="text-sm uppercase tracking-widest text-orange-500 font-semibold mb-3 reveal">Causa Una Sonrisa</div>
+<h1 class="text-4xl md:text-6xl font-semibold tracking-tight leading-tight mb-6 reveal">Transparencia que se convierte en sonrisas.</h1>
+<p class="text-lg text-gray-500 max-w-2xl mx-auto mb-6 reveal">El <span class="font-semibold text-black">10% de las ganancias</span> de Luck Reveal se aparta desde el primer pago Premium.</p>
+<p class="text-lg text-gray-500 max-w-2xl mx-auto mb-16 reveal">A fin de 2027, todo lo juntado se convertirá en juguetes para repartir en Reyes a niños de escasos recursos. Niños que también merecen un día feliz, un día de decir: <em>“hay esperanza”</em>.</p>
+
+<div class="mb-10 reveal">
+<div class="text-sm uppercase tracking-widest text-gray-400 mb-3">Total apartado para la causa</div>
+<div class="text-6xl md:text-8xl font-semibold counter-number">$<span id="counterValue">0.00</span></div>
+<div class="text-gray-400 mt-2">MXN</div>
+</div>
+
+<div class="text-gray-600 text-lg mb-14 reveal">Equivale aproximadamente a <span class="font-semibold text-black" id="toysCount">0</span> juguetes de Reyes</div>
+
+<div class="max-w-xl mx-auto reveal">
+<div class="h-2 bg-gray-200 rounded-full overflow-hidden"><div id="progressBar" class="h-full bg-orange-500 progress-bar" style="width:0%"></div></div>
+<div class="mt-3 text-sm text-gray-500 flex justify-between"><span id="goalDisplay">Meta 2027: $50,000</span><span id="percentageText">0%</span></div>
+</div>
+</div>
+</section>
+
+<div class="soft-divider my-16"></div>
+
+<section class="pb-20">
+<div class="max-w-3xl mx-auto px-8 text-center reveal">
+<h2 class="text-2xl font-semibold mb-4">¿Cómo funciona?</h2>
+<p class="text-gray-500 leading-relaxed">Cada vez que alguien paga Premium en Luck Reveal, el 10% de esa ganancia se registra en el conteo de Una Sonrisa. El dinero no se toca durante el año. Al llegar Reyes, se compra juguetes con todo lo acumulado y se reparten a niños que normalmente no reciben nada. Aquí podrás ver el total crecer, peso a peso.</p>
+</div>
+</section>
+
+<footer class="py-10 text-center text-gray-400 text-sm border-t bg-white"><img src="logo-luck-reveal.webp" alt="Luck Reveal" class="w-12 h-12 rounded-xl mx-auto mb-3">Luck Reveal © 2026 — Una Sonrisa. Reporte público actualizado manualmente.</footer>
+
+<script>
+/* ===== SOLO EDITA ESTOS TRES NÚMEROS ===== */
+const TOTAL_APARTADO = 0;      // pesos MXN ya apartados para la causa
+const META_2027 = 50000;       // meta del año
+const COSTO_JUGUETE = 250;     // costo aproximado por juguete
+/* ======================================== */
+
+function formatMoney(n){return n.toLocaleString('es-MX',{minimumFractionDigits:2,maximumFractionDigits:2})}
+function animateCounter(end){
+  const el=document.getElementById('counterValue');let start=null;
+  function step(t){if(!start)start=t;const p=Math.min((t-start)/1800,1);const e=1-Math.pow(1-p,3);el.textContent=formatMoney(end*e);if(p<1)requestAnimationFrame(step)}
+  requestAnimationFrame(step);
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  animateCounter(TOTAL_APARTADO);
+  const pct=Math.min((TOTAL_APARTADO/META_2027)*100,100);
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('percentageText').textContent=pct.toFixed(1)+'%';
+  document.getElementById('goalDisplay').textContent='Meta 2027: $'+META_2027.toLocaleString('es-MX');
+  document.getElementById('toysCount').textContent=Math.floor(TOTAL_APARTADO/COSTO_JUGUETE).toLocaleString('es-MX');
+});
+const observer=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
